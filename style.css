@@ -1,0 +1,114 @@
+/* Importar una fuente bonita y legible */
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@1,300&family=Open+Sans:wght@400;600&display=swap');
+
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden; /* Evitar barras de desplazamiento */
+    font-family: 'Open Sans', sans-serif;
+    position: relative;
+    /* Fondo del cielo azul claro */
+    background-color: #add8e6; 
+}
+
+/* La colina verde en el fondo - Es un elemento fijo */
+body::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; /* Margen para un efecto más natural */
+    left: 0;
+    width: 100%;
+    height: 30vh; /* Altura de la colina (30% de la pantalla) */
+    background: linear-gradient(to top, #228b22 0%, #32cd32 100%);
+    border-radius: 50% 50% 0 0; /* Forma curva de colina */
+    z-index: 0; /* Mantiene la colina detrás de las flores */
+}
+
+#jardinCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10; /* Mantiene el canvas sobre la colina para interactuar */
+}
+
+/* Estilos para las instrucciones flotantes */
+#instrucciones {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #333; 
+    font-size: 1.1em;
+    font-weight: 600;
+    pointer-events: none; 
+    transition: opacity 1s ease;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.7);
+    padding: 10px 20px;
+    border-radius: 20px;
+    z-index: 20; /* Sobre el canvas */
+}
+
+/* --- Estilos del Modal del mensaje --- */
+#modalMensaje {
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.5s ease;
+}
+
+#modalMensaje.no-visible {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.modal-content {
+    background-color: #fffdf5; 
+    padding: 30px;
+    border-radius: 15px;
+    width: 80%;
+    max-width: 500px;
+    position: relative;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    text-align: center;
+    border: 2px solid #f1c40f; 
+}
+
+.modal-content h2 {
+    font-family: 'Merriweather', serif;
+    font-weight: 300;
+    font-style: italic;
+    color: #b7950b;
+    margin-top: 0;
+}
+
+.modal-content p {
+    color: #444;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+#closeModal {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    color: #aaa;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#closeModal:hover {
+    color: #f1c40f;
+}
